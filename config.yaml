@@ -1,0 +1,51 @@
+# ============================================================
+# 淘宝电商助手 - 配置文件
+# 如需修改，用记事本打开此文件即可
+# ============================================================
+
+browser:
+  # Chrome 用户数据目录（保持淘宝登录状态）
+  # macOS 默认: ~/Library/Application Support/Google/Chrome
+  # Windows 默认: C:\Users\<用户名>\AppData\Local\Google\Chrome\User Data
+  # 留空则自动检测
+  chrome_profile_path: ""
+  # 必须保持为 false！淘宝会检测无头模式
+  headless: false
+  page_load_timeout: 30
+
+crawling:
+  # 每个关键词最多下载多少个商品图片
+  max_products_per_keyword: 20
+  # 操作间隔（秒），防反爬，会在此范围内随机
+  min_delay_seconds: 2.0
+  max_delay_seconds: 5.0
+  max_retries: 3
+  # 排序方式: "sales"=按销量 | "price"=按价格 | "default"=默认
+  search_sort_by: "sales"
+
+ollama:
+  base_url: "http://localhost:11434"
+  model: "qwen2.5:7b"
+  temperature: 0.8
+  max_tokens: 128
+
+iopaint:
+  model: "lama"
+  device: "cpu"
+  model_dir: "./models/iopaint"
+  server_port: 8087
+
+watermark:
+  # "default"=右下角水印 | "tiled"=平铺水印 | "smart"=自动判断
+  mode: "default"
+  mask_padding_px: 10
+  # 兜底区域（右下角 30% x 25%）
+  default_region:
+    x: 0.70
+    y: 0.75
+    width: 0.30
+    height: 0.25
+
+output:
+  data_dir: "./data"
+  image_format: "png"

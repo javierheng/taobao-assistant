@@ -1,0 +1,36 @@
+# Claude Code
+.agents/
+.claude/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# 运行时数据
+data/downloads/*
+data/cleaned/*
+data/exports/*
+data/cache/*
+!data/cache/.gitkeep
+data/*.log
+
+# 模型文件
+models/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Streamlit
+.streamlit/
+
+# 美图秀秀校准数据（含屏幕坐标，因人而异）
+data/cache/meitu_positions.json
